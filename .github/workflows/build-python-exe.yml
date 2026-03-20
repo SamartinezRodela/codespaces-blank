@@ -1,4 +1,4 @@
-name: Build python.exe (HelloWorld)
+name: Build Python EXE (Multiple Scripts)
 
 on:
   push:
@@ -25,12 +25,42 @@ jobs:
           pip install -r requirements.txt
           pip install pyinstaller
 
-      - name: Build exe
+      - name: Build guardar_pdf_path.exe
         run: |
           pyinstaller --onefile guardar_pdf_path.py
 
-      - name: Upload exe artifact
+      - name: Build saludar.exe
+        run: |
+          pyinstaller --onefile saludar.py
+
+      - name: Build procesar_pdf.exe
+        run: |
+          pyinstaller --onefile procesar_pdf.py
+
+      - name: Build dispatcher.exe
+        run: |
+          pyinstaller --onefile dispatcher.py
+
+      - name: Upload guardar_pdf_path artifact
         uses: actions/upload-artifact@v4
         with:
           name: guardar_pdf_path-exe
           path: dist\guardar_pdf_path.exe
+
+      - name: Upload saludar artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: saludar-exe
+          path: dist\saludar.exe
+
+      - name: Upload procesar_pdf artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: procesar_pdf-exe
+          path: dist\procesar_pdf.exe
+
+      - name: Upload dispatcher artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dispatcher-exe
+          path: dist\dispatcher.exe
