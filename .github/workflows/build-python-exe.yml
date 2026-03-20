@@ -27,14 +27,10 @@ jobs:
 
       - name: Build exe
         run: |
-          pyinstaller --onefile hello.py
-
-      - name: Run generated exe
-        run: |
-          dist\hello.exe
+          pyinstaller --onefile guardar_pdf_path.py
 
       - name: Upload exe artifact
         uses: actions/upload-artifact@v4
         with:
-          name: hello-world-exe
-          path: dist\hello.exe
+          name: guardar_pdf_path-exe
+          path: dist\guardar_pdf_path.exe
